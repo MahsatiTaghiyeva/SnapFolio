@@ -1,0 +1,68 @@
+@model IReadOnlyList<SnapFolio.Models.Project>
+@{
+    ViewData["Title"] = "Manage Projects";
+}
+
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1>Manage Projects</h1>
+            <p class="text-muted mb-0">Published projects appear in the public portfolio.</p>
+        </div>
+        <div class="d-flex gap-2">
+            <a asp-action="Messages" class="btn btn-outline-primary">Messages</a>
+            <a asp-action="Create" class="btn btn-primary">Add project</a>
+        </div>
+    </div>
+
+    @if (TempData["StatusMessage"] is string message)
+    {
+        <div class="alert alert-success" role="status">@message</div>
+    }
+
+    @if (Model.Count == 0)
+    {
+        <p>No projects yet. Add one to get started.</p>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table align-middle">
+                <thead><tr><th>Order</th><th>Project</th><th>Status</th><th>Actions</th></tr></thead>
+                <tbody>
+                @for (var i = 0; i < Model.Count; i++)
+                {
+                    var project = Model[i];
+                    <tr>
+                        <td>
+                            <form asp-action="Move" method="post" class="d-inline">
+                                <input type="hidden" name="id" value="@project.Id" />
+                                <input type="hidden" name="direction" value="up" />
+                                <button class="btn btn-sm btn-outline-secondary" aria-label="Move @project.Title up" disabled="@(i == 0)">↑</button>
+                            </form>
+                            <form asp-action="Move" method="post" class="d-inline">
+                                <input type="hidden" name="id" value="@project.Id" />
+                                <input type="hidden" name="direction" value="down" />
+                                <button class="btn btn-sm btn-outline-secondary" aria-label="Move @project.Title down" disabled="@(i == Model.Count - 1)">↓</button>
+                            </form>
+                        </td>
+                        <td><strong>@project.Title</strong><br /><span class="text-muted">@project.Category</span></td>
+                        <td><span class="badge @(project.IsPublished ? "bg-success" : "bg-secondary")">@(project.IsPublished ? "Published" : "Draft")</span></td>
+                        <td class="text-nowrap">
+                            <a asp-action="Edit" asp-route-id="@project.Id" class="btn btn-sm btn-outline-primary">Edit</a>
+                            <form asp-action="TogglePublished" method="post" class="d-inline">
+                                <input type="hidden" name="id" value="@project.Id" />
+                                <button class="btn btn-sm btn-outline-secondary">@(project.IsPublished ? "Unpublish" : "Publish")</button>
+                            </form>
+                            <form asp-action="Delete" method="post" class="d-inline" onsubmit="return confirm('Delete this project?');">
+                                <input type="hidden" name="id" value="@project.Id" />
+                                <button class="btn btn-sm btn-outline-danger">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>

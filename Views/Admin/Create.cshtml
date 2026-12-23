@@ -1,0 +1,10 @@
+@model SnapFolio.Models.Project
+@{
+    ViewData["Title"] = "Add Project";
+}
+<div class="container py-4">
+    <h1>Add project</h1>
+    <form asp-action="Create" method="post">
+        <partial name="_ProjectForm" model="Model" />
+    </form>
+</div>

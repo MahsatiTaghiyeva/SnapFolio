@@ -1,0 +1,32 @@
+@model IReadOnlyList<SnapFolio.Models.ContactMessage>
+@{
+    ViewData["Title"] = "Contact Messages";
+}
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1>Contact messages</h1>
+        <a asp-action="Index" class="btn btn-outline-secondary">Back to projects</a>
+    </div>
+    @if (Model.Count == 0)
+    {
+        <p>No messages received yet.</p>
+    }
+    else
+    {
+        @foreach (var message in Model)
+        {
+            <article class="card mb-3">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between flex-wrap gap-2">
+                        <h2 class="h5 mb-1">@message.Subject</h2>
+                        <time class="text-muted" datetime="@message.SubmittedAtUtc.ToString("O")">
+                            @message.SubmittedAtUtc.ToLocalTime().ToString("g")
+                        </time>
+                    </div>
+                    <p class="mb-2">From <strong>@message.Name</strong> · <a href="mailto:@message.Email">@message.Email</a></p>
+                    <p class="mb-0" style="white-space: pre-wrap">@message.Message</p>
+                </div>
+            </article>
+        }
+    }
+</div>

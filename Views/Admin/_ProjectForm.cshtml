@@ -1,0 +1,35 @@
+@model SnapFolio.Models.Project
+
+<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+<input asp-for="Id" type="hidden" />
+<div class="mb-3">
+    <label asp-for="Title" class="form-label"></label>
+    <input asp-for="Title" class="form-control" />
+    <span asp-validation-for="Title" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="Category" class="form-label"></label>
+    <input asp-for="Category" class="form-control" />
+    <span asp-validation-for="Category" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="ImageUrl" class="form-label">Image path or URL</label>
+    <input asp-for="ImageUrl" class="form-control" placeholder="assets/img/portfolio/example.webp" />
+    <span asp-validation-for="ImageUrl" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="Description" class="form-label"></label>
+    <textarea asp-for="Description" class="form-control" rows="4"></textarea>
+    <span asp-validation-for="Description" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="ProjectUrl" class="form-label">Project link (optional)</label>
+    <input asp-for="ProjectUrl" class="form-control" type="url" />
+    <span asp-validation-for="ProjectUrl" class="text-danger"></span>
+</div>
+<div class="form-check mb-3">
+    <input asp-for="IsPublished" class="form-check-input" />
+    <label asp-for="IsPublished" class="form-check-label">Published on public portfolio</label>
+</div>
+<button type="submit" class="btn btn-primary">Save project</button>
+<a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
